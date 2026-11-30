@@ -659,8 +659,24 @@ class HumanizerV2:
         return 0.5 + (self._creativity_level / 100) * 0.5
 
     def _estimate_tokens(self, text: str) -> int:
-        """Estimate token count for text."""
-        return len(text) // self.CHARS_PER_TOKEN
+        """Estimate token count for text.
+
+        Uses the model's real tokenizer when available (loads it lazily on first
+        call). Falls back to a conservative chars-per-token ratio if the model
+        isn't loaded or the tokenizer call fails. The real tokenizer is ~3.3
+        chars/token for English, so a 4.0 ratio underestimates — using the
+        tokenizer is the only way to get reliable context-window math.
+        """
+        if not text:
+            return 0
+        if self.model is not None:
+            try:
+                return len(self.model.tokenize(text.encode("utf-8"), add_bos=False))
+            except Exception:
+                pass
+        # Fallback: conservative (over-estimate by ~20%) so we under-budget
+        # and the LLM call still has room, rather than over-budget and crash.
+        return int(len(text) / max(1, self.CHARS_PER_TOKEN) * 1.2)
 
     def _split_into_chunks(self, text: str, max_chars: int = None) -> List[str]:
         """
