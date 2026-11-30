@@ -4,6 +4,26 @@
 
 Your writing deserves privacy. LocalWrite enhances your text using powerful local AI models that run entirely on your Mac. No cloud. No accounts. No compromise.
 
+## Get it
+
+**Free** — the built app, straight from the releases:
+
+**[github.com/TheSolAI/LocalWrite/releases](https://github.com/TheSolAI/LocalWrite/releases)**
+
+```bash
+unzip LocalWrite-1.0.1-mac.zip
+open LocalWrite.app
+```
+
+Unpack it, and it runs — no Python, no virtualenv. The models download
+themselves on first use.
+
+This is MIT licensed and free, and it stays that way. There is no paid tier
+and no account. The source is public too, so you can read it, change it and
+ship it.
+
+---
+
 ## Why LocalWrite?
 
 - **100% Offline** - Your writing never leaves your device
@@ -51,7 +71,7 @@ Your writing deserves privacy. LocalWrite enhances your text using powerful loca
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/Svetozar-Technologies/LocalWrite.git
+   git clone https://github.com/TheSolAI/LocalWrite.git
    cd localwrite
    ```
 
